@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>AI 비서실</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="config.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </head>
+  <body>
+    <!-- 로그인 게이트 -->
+    <section id="login-view" class="gate" hidden>
+      <div class="gate-card">
+        <h1>AI 비서실</h1>
+        <p class="muted">허용된 구글 계정으로만 들어올 수 있어요.</p>
+        <div id="gsi-button"></div>
+        <p id="login-error" class="error" role="alert"></p>
+      </div>
+    </section>
+
+    <!-- 본문 -->
+    <section id="app-view" hidden>
+      <header class="topbar">
+        <div class="brand">🤖 AI 비서실</div>
+        <div class="who">
+          <span id="me-email" class="muted"></span>
+          <button id="logout" class="ghost" type="button">로그아웃</button>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist">
+        <button id="tab-office" class="tab is-active" role="tab" aria-selected="true" type="button">
+          🗂 비서실 지시
+        </button>
+        <button id="tab-chat" class="tab" role="tab" aria-selected="false" type="button">
+          💬 에이전트 채팅방
+        </button>
+      </nav>
+
+      <!-- 탭 1: 비서실 지시 -->
+      <main id="pane-office" class="pane">
+        <form id="office-form" class="composer card">
+          <label class="field">
+            <span class="label">대상</span>
+            <select id="office-target">
+              <option value="pickle">피클 AI</option>
+              <option value="muse">메타 뮤즈</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="label">1회 질문</span>
+            <textarea id="office-message" rows="3" placeholder="한 번만 묻는 질문을 적어 주세요" required></textarea>
+          </label>
+          <button id="office-send" class="primary" type="submit">보내기</button>
+          <p id="office-error" class="error" role="alert"></p>
+        </form>
+
+        <h2 class="section-title">받은 답변</h2>
+        <div id="office-replies" class="stack">
+          <p class="empty muted">아직 받은 답변이 없어요.</p>
+        </div>
+      </main>
+
+      <!-- 탭 2: 에이전트 채팅방 -->
+      <main id="pane-chat" class="pane" hidden>
+        <div id="feed" class="feed">
+          <p class="empty muted">아직 대화가 없어요. 아래에 첫 메시지를 보내 보세요.</p>
+        </div>
+
+        <div class="composer chat-composer">
+          <div class="mode-row">
+            <div class="segmented" role="group" aria-label="보내기 방식">
+              <button id="mode-single" class="seg is-active" type="button">💬 1회 질문</button>
+              <button id="mode-meeting" class="seg" type="button">🤝 자동 회의</button>
+            </div>
+            <button id="tool-clear" class="ghost small" type="button" title="화면에서만 정리합니다">정리</button>
+            <button id="tool-undo" class="ghost small" type="button" hidden>되돌리기</button>
+          </div>
+
+          <div id="turns-row" class="turns" hidden>
+            <span class="label">턴 수</span>
+            <div class="pills" role="group" aria-label="회의 턴 수">
+              <button class="pill is-active" data-turns="4" type="button">4턴</button>
+              <button class="pill" data-turns="6" type="button">6턴</button>
+              <button class="pill" data-turns="8" type="button">8턴</button>
+            </div>
+          </div>
+
+          <div class="input-row">
+            <textarea id="chat-message" rows="1" placeholder="피클 AI에게 한 번 묻습니다"></textarea>
+            <button id="chat-send" class="primary" type="button">전송</button>
+          </div>
+          <p id="chat-hint" class="hint muted">답은 28초마다 자동으로 새로 받아 와요.</p>
+          <p id="chat-error" class="error" role="alert"></p>
+        </div>
+      </main>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>
