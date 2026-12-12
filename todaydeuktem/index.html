@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오늘의득템 TV · 상품 번호 찾기</title>
+<meta name="description" content="영상에 나온 번호로 상품 링크를 찾는 페이지입니다.">
+<style>
+  :root{
+    --bg:#0f1115; --card:#171a21; --line:#262b36; --txt:#f4f6fa; --dim:#9aa3b2;
+    --mint:#3ddc97; --brand:#ff5a5f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    -webkit-text-size-adjust:100%}
+  .wrap{max-width:560px;margin:0 auto;padding:24px 16px 64px}
+  header h1{font-size:20px;margin:0 0 6px;letter-spacing:-.02em}
+  header p{color:var(--dim);font-size:13px;margin:0 0 18px;line-height:1.5}
+  .search{position:sticky;top:0;background:linear-gradient(180deg,var(--bg) 70%,rgba(15,17,21,0));padding:8px 0 12px;z-index:5}
+  .search input{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);
+    background:var(--card);color:var(--txt);font-size:16px;outline:none}
+  .search input:focus{border-color:var(--mint)}
+  .hint{color:var(--dim);font-size:12px;margin:6px 2px 0}
+  ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}
+  li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;gap:14px;align-items:center}
+  .no{flex:0 0 44px;height:44px;border-radius:12px;background:#20242e;display:grid;place-items:center;
+    font-weight:700;font-size:17px;color:var(--mint)}
+  .body{flex:1;min-width:0}
+  .name{font-size:15px;line-height:1.35;margin:0 0 2px;word-break:keep-all}
+  .meta{font-size:12px;color:var(--dim)}
+  a.go{flex:0 0 auto;text-decoration:none;background:var(--mint);color:#08231a;font-weight:700;
+    font-size:13px;padding:10px 12px;border-radius:11px;white-space:nowrap}
+  .empty{color:var(--dim);font-size:14px;text-align:center;padding:28px 0}
+  footer{margin-top:28px;color:var(--dim);font-size:12px;line-height:1.6}
+  footer a{color:var(--mint);text-decoration:none}
+  .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:11px;color:var(--dim);margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="pill">오늘의득템 TV</span>
+    <h1>상품 번호로 링크 찾기</h1>
+    <p>영상에서 본 번호를 넣으면 그 상품 링크가 바로 나옵니다. 번호를 모르면 상품 이름 일부만 넣어도 돼요.</p>
+  </header>
+
+  <div class="search">
+    <input id="q" type="search" inputmode="search" placeholder="번호 또는 상품 이름 (예: 2, 우산)" autocomplete="off">
+    <div class="hint" id="hint">전체 상품을 불러오는 중…</div>
+  </div>
+
+  <ul id="list"></ul>
+  <div class="empty" id="empty" hidden>해당하는 번호나 이름이 없어요. 번호를 다시 확인해 주세요.</div>
+
+  <footer>
+    <p>이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.</p>
+    <p>매일 아침 9시, 한 상품씩 텔레그램에도 올립니다 → <a href="https://t.me/ohneuldeuktem">t.me/ohneuldeuktem</a></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const listEl = document.getElementById('list');
+  const emptyEl = document.getElementById('empty');
+  const hintEl = document.getElementById('hint');
+  const qEl = document.getElementById('q');
+  let items = [];
+
+  function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+  function render(list){
+    listEl.innerHTML = list.map(it => `
+      <li>
+        <div class="no">${esc(it.no)}</div>
+        <div class="body">
+          <p class="name">${esc(it.name)}</p>
+          <div class="meta">${it.date ? esc(it.date)+' 편' : ''}${it.price ? ' · '+esc(it.price) : ''}</div>
+        </div>
+        <a class="go" href="${esc(it.url)}" target="_blank" rel="noopener sponsored">쿠팡에서 보기</a>
+      </li>`).join('');
+    emptyEl.hidden = list.length > 0;
+  }
+
+  function filter(){
+    const q = qEl.value.trim().toLowerCase();
+    if(!q){ render(items); return; }
+    const num = q.replace(/[^0-9]/g,'');
+    const hit = items.filter(it =>
+      (num && String(it.no) === num) ||
+      String(it.no) === q ||
+      it.name.toLowerCase().includes(q));
+    // 번호가 정확히 맞는 항목을 맨 위로
+    hit.sort((a,b)=> (String(b.no)===num) - (String(a.no)===num));
+    render(hit);
+  }
+
+  fetch('links.json', {cache:'no-store'})
+    .then(r => r.json())
+    .then(data => {
+      items = (data.items || []).slice().sort((a,b)=> b.no - a.no);
+      hintEl.textContent = `번호 ${items.length}개 · 최신 번호가 위에 있어요`;
+      render(items);
+    })
+    .catch(() => { hintEl.textContent = '목록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'; });
+
+  qEl.addEventListener('input', filter);
+})();
+</script>
+</body>
+</html>
