@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-17",
   "note": "번호는 상품이 처음 소개된 순서. 새 상품은 다음 번호로 추가하고, 프로필 링크(최대 14개)에도 같은 번호로 건다.",
   "items": [
     {
@@ -25,6 +25,12 @@
       "name": "헤어센틱 무매듭 여성 머리끈 500개 + 파우치 5개",
       "url": "https://link.coupang.com/a/joxTRH4fjo",
       "date": "2026-12-15"
+    },
+    {
+      "no": 5,
+      "name": "코멧 결로방지 물흡수 테이프 5cm × 5m",
+      "url": "https://link.coupang.com/a/jrnUDq0jLM",
+      "date": "2026-12-17"
     }
   ]
 }
