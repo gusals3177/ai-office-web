@@ -13,8 +13,8 @@
   const OFFICE_POLL_MS = 25000;
   const FEED_POLL_MS = 28000;
 
-  const LABEL = { pickle: "피클 AI", muse: "메타 뮤즈" };
-  const ICON = { pickle: "🌱", muse: "🎼", me: "🙋" };
+  const LABEL = { pickle: "피클 AI", muse: "척척이 (뮤즈)", gpt: "GPT", human: "현민" };
+  const ICON = { pickle: "🌱", muse: "🎼", gpt: "💬", human: "🙋", me: "🙋" };
   const SIDE_CLASS = { pickle: "mint", muse: "lavender" };
 
   const $ = (id) => document.getElementById(id);
@@ -66,6 +66,10 @@
   }
 
   function logout(message) {
+    $("agenda-list").replaceChildren();
+    $("agenda-form").reset();
+    $("agenda-result").textContent = "";
+    $("agenda-panel").hidden = true;
     clearToken();
     stopTimers();
     showLogin();
@@ -184,11 +188,12 @@
   }
 
   function speakerOf(source) {
-    return source === "pickle" ? "pickle" : "muse";
+    return source === "gpt" ? "gpt" : source === "pickle" ? "pickle" : "muse";
   }
 
   async function loadReplies() {
     if (!getToken()) return;
+    loadAgendas();
     try {
       const data = await api("/api/muse-chat/replies");
       renderReplies(data.items || []);
@@ -322,6 +327,71 @@
     parent.append(badge);
   }
 
+  function authorName(item) {
+    return LABEL[item.author] + (item.channel === "dashboard" && item.author === "gpt" ? " (현민 대리 등록)" : "");
+  }
+
+  async function loadAgendas() {
+    const token = getToken();
+    try {
+      const data = await api("/api/agent-chat/agenda");
+      if (!token || token !== getToken()) return;
+      $("agenda-panel").hidden = false;
+      $("agenda-list").replaceChildren();
+      $("agenda-title").textContent = "공동 안건 · " + data.items.length;
+      for (const item of data.items.slice().reverse()) {
+        const card = document.createElement("article");
+        card.className = "reply-card";
+        const head = document.createElement("strong");
+        head.textContent = authorName(item) + " · " + formatTime(item.created_at);
+        const body = document.createElement("p");
+        body.style.cssText = "white-space:pre-wrap;overflow-wrap:anywhere";
+        body.textContent = item.message;
+        card.append(head, body);
+        $("agenda-list").append(card);
+      }
+    } catch (err) {
+      if (getToken()) $("agenda-result").textContent = "안건 새로고침 실패";
+    }
+  }
+
+  function setupAgendas() {
+    const panel = document.createElement("details");
+    panel.id = "agenda-panel";
+    panel.hidden = true;
+    panel.className = "card";
+    panel.style.marginBottom = "14px";
+    panel.innerHTML = `<summary id="agenda-title" style="cursor:pointer;font-weight:bold">공동 안건</summary>
+      <form id="agenda-form" class="composer" style="margin:12px 0">
+        <label>등록자<select id="agenda-author"><option value="human">현민</option><option value="gpt">GPT (현민 대리 등록)</option></select></label>
+        <label>새 안건<textarea required maxlength="4000" id="agenda-text" rows="2" placeholder="세 플랫폼이 함께 볼 안건을 적어 주세요"></textarea></label>
+        <button type="submit" class="primary">안건 올리기</button>
+      </form><div id="agenda-result" role="status"></div>
+      <div id="agenda-list" style="max-height:42vh;overflow:auto"></div>`;
+    $("office-form").before(panel);
+    let retry;
+    $("agenda-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = form.querySelector("button");
+      const message = $("agenda-text").value.trim();
+      const author = $("agenda-author").value;
+      if (!message || button.disabled) return;
+      if (!retry || retry.message !== message || retry.author !== author)
+        retry = {message, author, request_id: crypto.randomUUID()};
+      button.disabled = true;
+      try {
+        const result = await api("/api/agent-chat/agenda", {method:"POST", body:JSON.stringify(retry)});
+        retry = null;
+        if ($("agenda-text").value.trim() === message) form.reset();
+        $("agenda-result").textContent = "등록 완료 · " + result.item.id;
+        await loadAgendas();
+      } catch (err) {
+        $("agenda-result").textContent = err.message;
+      } finally { button.disabled = false; }
+    });
+  }
+
   function renderFeed(items) {
     const feed = $("feed");
     const visible = items.filter((it) => !hiddenIds.has(it.id));
@@ -331,6 +401,11 @@
     }
     feed.innerHTML = "";
     visible.forEach((item) => {
+      if (item.kind === "agenda") {
+        addBubble(feed, {side:"left", who:item.author, name:authorName(item),
+          text:item.message, turn:"공동 안건", status:formatTime(item.created_at)});
+        return;
+      }
       const isMeeting = Boolean(item.meeting_id) && item.turn_index > 0;
       const turn = turnLabel(item);
       const status = item.status === "pending" ? "다음 답변을 기다려요" : null;
@@ -435,6 +510,7 @@
 
   // ------------------------------------------------------------ 이벤트 연결
   function bind() {
+    setupAgendas();
     $("tab-office").addEventListener("click", () => setTab("office"));
     $("tab-chat").addEventListener("click", () => setTab("chat"));
     $("logout").addEventListener("click", () => logout("로그아웃했어요."));
