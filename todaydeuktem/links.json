@@ -2,10 +2,17 @@
   "updated": "2026-12-13",
   "note": "번호는 상품이 처음 소개된 순서. 새 상품은 다음 번호로 추가하고, 프로필 링크(최대 14개)에도 같은 번호로 건다.",
   "items": [
-    { "no": 1, "name": "스카트 유리·거울 세정 청소티슈 30매 × 4팩", "url": "https://link.coupang.com/a/joxWcAcQ32", "date": "2026-12-12" },
-    { "no": 2, "name": "아머렉스 UV자외선차단 3단 자동우산", "url": "https://link.coupang.com/a/joxUGXOTkq", "date": "2026-12-13" },
-    { "no": 3, "name": "헤어센틱 무매듭 머리끈 500개 + 파우치 5개", "url": "https://link.coupang.com/a/joxTRH4fjo", "date": "" },
-    { "no": 4, "name": "깨끗한나라 톡톡 뽑아쓰는 무표백 키친타올 100매 6개", "url": "https://link.coupang.com/a/joxXbNl1I4", "date": "" },
-    { "no": 5, "name": "코멧 시그니처 아기물티슈 엠보싱 캡형 100매 10개", "url": "https://link.coupang.com/a/jomcKWb9q0", "date": "" }
+    {
+      "no": 1,
+      "name": "스카트 유리·거울 세정 청소티슈 30매 × 4팩",
+      "url": "https://link.coupang.com/a/joxWcAcQ32",
+      "date": "2026-12-12"
+    },
+    {
+      "no": 2,
+      "name": "아머렉스 UV자외선차단 3단 자동우산",
+      "url": "https://link.coupang.com/a/joxUGXOTkq",
+      "date": "2026-12-13"
+    }
   ]
 }
