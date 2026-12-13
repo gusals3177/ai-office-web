@@ -356,6 +356,33 @@
   }
 
   function setupAgendas() {
+    const save = document.createElement("button");
+    save.type = "button";
+    save.id = "save-history";
+    save.textContent = "대화 백업";
+    const receipt = document.createElement("span");
+    receipt.setAttribute("role", "status");
+    receipt.style.marginLeft = "8px";
+    $("office-form").after(save, receipt);
+    save.addEventListener("click", async () => {
+      save.disabled = true;
+      try {
+        const snapshot = await api("/api/agent-chat/feed?limit=100");
+        if (!Array.isArray(snapshot.items) || !snapshot.items.length) {
+          receipt.textContent = "저장할 대화가 없어요.";
+          return;
+        }
+        const file = new Blob([JSON.stringify(snapshot, null, 2)], {type:"application/json"});
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(file);
+        link.download = "office-history-" + Date.now() + ".json";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+        const pending = snapshot.items.filter(it => it.status === "pending").length;
+        receipt.textContent = "최근 " + snapshot.items.length + "건 · 대기 " + pending + "건";
+      } catch (err) { receipt.textContent = err.message; }
+      finally { save.disabled = false; }
+    });
     const panel = document.createElement("details");
     panel.id = "agenda-panel";
     panel.hidden = true;
