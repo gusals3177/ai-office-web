@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "note": "번호는 상품이 처음 소개된 순서. 새 상품은 다음 번호로 추가하고, 프로필 링크(최대 14개)에도 같은 번호로 건다.",
   "items": [
     {
@@ -13,6 +13,12 @@
       "name": "아머렉스 UV자외선차단 3단 자동우산",
       "url": "https://link.coupang.com/a/joxUGXOTkq",
       "date": "2026-12-13"
+    },
+    {
+      "no": 3,
+      "name": "피지 모락셀라 냄새제거 세탁세제 코튼향 2.1L",
+      "url": "https://link.coupang.com/a/jrnSsq2njo",
+      "date": "2026-12-14"
     }
   ]
 }
