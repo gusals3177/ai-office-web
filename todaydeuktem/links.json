@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "note": "번호는 상품이 처음 소개된 순서. 새 상품은 다음 번호로 추가하고, 프로필 링크(최대 14개)에도 같은 번호로 건다.",
   "items": [
     {
@@ -31,6 +31,12 @@
       "name": "코멧 결로방지 물흡수 테이프 5cm × 5m",
       "url": "https://link.coupang.com/a/jrnUDq0jLM",
       "date": "2026-12-17"
+    },
+    {
+      "no": 6,
+      "name": "코멧 사계절 우레탄 문풍지 3M 5개입",
+      "url": "https://link.coupang.com/a/jrn3WocObs",
+      "date": "2026-12-18"
     }
   ]
 }
