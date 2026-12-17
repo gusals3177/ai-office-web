@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-25",
   "note": "번호는 상품이 처음 소개된 순서. 새 상품은 다음 번호로 추가하고, 프로필 링크(최대 14개)에도 같은 번호로 건다.",
   "items": [
     {
@@ -49,6 +49,42 @@
       "name": "리빙트리 배수구 거름망 20개 (15·20cm 사각)",
       "url": "https://link.coupang.com/a/jrqUYauuqW",
       "date": "2026-12-19"
+    },
+    {
+      "no": 9,
+      "name": "코멧 와이드 습기제거제 500g 6개",
+      "url": "https://link.coupang.com/a/jxKjPWEhBQ",
+      "date": "2026-12-20"
+    },
+    {
+      "no": 10,
+      "name": "코멧 강력한 울스텐 수세미",
+      "url": "https://link.coupang.com/a/jxKnqJTENo",
+      "date": "2026-12-21"
+    },
+    {
+      "no": 11,
+      "name": "코멧 홈 메쉬 사각 세탁망 대+중+소 세트",
+      "url": "https://link.coupang.com/a/jxKmbdRG44",
+      "date": "2026-12-22"
+    },
+    {
+      "no": 12,
+      "name": "코멧 막대걸레 + 물걸레 청소포 30매 2팩",
+      "url": "https://link.coupang.com/a/jxOqcP3wTQ",
+      "date": "2026-12-23"
+    },
+    {
+      "no": 13,
+      "name": "코멧 포켓형 손난로 핫팩 100g",
+      "url": "https://link.coupang.com/a/jxOsGMHu5k",
+      "date": "2026-12-24"
+    },
+    {
+      "no": 14,
+      "name": "코멧 자동 압축분무기 2L + 롱 노즐 + 숏 노즐",
+      "url": "https://link.coupang.com/a/jxOu3pjkTQ",
+      "date": "2026-12-25"
     }
   ]
 }
