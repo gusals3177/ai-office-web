@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-03",
+  "updated": "2027-01-04",
   "note": "번호는 상품이 처음 소개된 순서. 새 상품은 다음 번호로 추가하고, 프로필 링크(최대 14개)에도 같은 번호로 건다.",
   "items": [
     {
@@ -139,6 +139,12 @@
       "name": "코멧 매직블럭 중형 100개",
       "url": "https://link.coupang.com/a/jYZMq73m9s",
       "date": "2027-01-03"
+    },
+    {
+      "no": 24,
+      "name": "코멧 빨아쓰는 데일리 행주 50개",
+      "url": "https://link.coupang.com/a/jYZNIIIeKO",
+      "date": "2027-01-04"
     }
   ]
 }
