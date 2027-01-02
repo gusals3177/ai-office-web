@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-04",
+  "updated": "2027-01-05",
   "note": "번호는 상품이 처음 소개된 순서. 새 상품은 다음 번호로 추가하고, 프로필 링크(최대 14개)에도 같은 번호로 건다.",
   "items": [
     {
@@ -145,6 +145,12 @@
       "name": "코멧 빨아쓰는 데일리 행주 50개",
       "url": "https://link.coupang.com/a/jYZNIIIeKO",
       "date": "2027-01-04"
+    },
+    {
+      "no": 25,
+      "name": "코멧 극세사 먼지떨이 대형 1개",
+      "url": "https://link.coupang.com/a/jYZORr6nbU",
+      "date": "2027-01-05"
     }
   ]
 }
